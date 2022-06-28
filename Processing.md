@@ -1,0 +1,1 @@
+Now that the pictures have been loaded and cropped, we begin processing them with the parameters we have selected.
