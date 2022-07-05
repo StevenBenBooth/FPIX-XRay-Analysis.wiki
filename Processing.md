@@ -37,4 +37,4 @@ This task is handled by remove_fiber in fiber_processing.py.
 
 ## Tube interpolation
 
-Lastly, 
+The last step for identifying the epoxy layer is to classify the bright white highlights around the tube as epoxy or air. Because of the density of the stainless tubing, there are unavoidable bright patches around the tube. We threshold the image, classifying any pixels whiter than the highlight threshold value as "highlight". We interpret the bright section around the tube by considering the proportion of highlight and identified epoxy in a number of "pizza slices" around the tube. 
