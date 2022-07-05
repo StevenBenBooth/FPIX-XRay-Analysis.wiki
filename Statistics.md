@@ -1,0 +1,1 @@
+TODO: explain how and what statistics are computed from the processed images.
