@@ -39,10 +39,24 @@ The following image gives a representation of the program identifying the fiber 
 
 Note that there are holes in the top and bottom lime contours where the program has not identified the carbon fiber as epoxy (i.e., where it is not red). This is because the program only searches for epoxy above the top line and below the bottom line. Without this, the program could incorrectly identify epoxy as part of the external carbon fiber layer (or identify some of the bottom carbon fiber layer as part of the top, etc.).
 
-
-
 This task is handled by remove_fiber in fiber_processing.py.
 
 ## Tube interpolation
 
-The last step for identifying the epoxy layer is to classify the bright white highlights around the tube as epoxy or air. Because of the density of the stainless tubing, there are unavoidable bright patches around the tube. We threshold the image, classifying any pixels whiter than the highlight threshold value as "highlight". We interpret the bright section around the tube by considering the proportion of highlight and identified epoxy in a number of "pizza slices" around the tube. 
+The last step for identifying the epoxy layer is to classify the bright white highlights around the tube as epoxy or air. Because of the density of the stainless tubing, there are unavoidable bright patches around the tube. We threshold the image, classifying any pixels whiter than the highlight threshold value as "highlights". We interpret the bright sections around the tube as either epoxy or air by considering the proportion of highlights and identified epoxy in a number of regions. These regions are angular chunks of a ring, which look a lot like pizza slices. The following diagram shows a ring around the tube broken up into crust pieces.
+
+![Pizza slice regions](https://user-images.githubusercontent.com/62406420/177420302-1da04d86-13e2-4a1a-a86c-16bcafc7f6aa.png)'
+
+The creation of these slices is determined by several parameters.
+
+#### Parameters
+* `Wedge count`: the number of crust slices to interpolate on. For example, the above diagram would have a `wedge count` of 10. Splitting the disc in half would be done by setting wedge count to 2, etc.
+* `Highlight thickness`: the radial thickness of the disc to analyze.
+* `Interpolation threshold`: the proportion of the crust segment's pixels that need to be highlight or epoxy for the region to be identified as epoxy.
+* `Epoxy interpolation threshold`: the proportion of the crust segment's pixels that need to be specifically epoxy for the region to be identified as epoxy.
+
+After all this, we have our final epoxy identification. Note that if a slice crust region is identified as epoxy, only the pixels that were already highlights or epoxy are changed to be epoxy; one of the crust slices being identified as epoxy will never cause any pixels below the epoxy low bound cutoff being identified as epoxy.
+
+![Final identification](https://user-images.githubusercontent.com/62406420/177425297-b281a14e-08aa-43df-ae4e-34ba2aa814b7.png)
+
+If there are any issues with holes in the highlight not being filled in when they should have been, one can try increasing the highlight thickness and reducing the interpolation threshold. The above image might have benefited slightly from this.
