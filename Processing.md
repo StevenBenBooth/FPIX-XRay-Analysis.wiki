@@ -35,7 +35,7 @@ We do so by identifying the top edge of the top layer of carbon foam, and the bo
 
 The following image gives a representation of the program identifying the fiber layers. The top horizontal blue line is represents `CF top bound`, and the bottom represents `CF bottom bound`. The thin green curves represent the identified top and bottom contours of the carbon fiber. 
 
-
+![CF finding example](https://user-images.githubusercontent.com/62406420/177419650-311d3912-7b9b-424d-bd6c-54924501638a.png)
 
 Note that there are holes in the top and bottom lime contours where the program has not identified the carbon fiber as epoxy (i.e., where it is not red). This is because the program only searches for epoxy above the top line and below the bottom line. Without this, the program could incorrectly identify epoxy as part of the external carbon fiber layer (or identify some of the bottom carbon fiber layer as part of the top, etc.).
 
