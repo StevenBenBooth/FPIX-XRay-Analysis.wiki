@@ -24,7 +24,7 @@ All of these actions are performed in find_epoxy.
 
 ## Removing fiber
 Because the carbon fiber and epoxy appear similar on the X-ray CT scan, we must remove the carbon fiber plates on the top and bottom of our mask.
-We do so by identifying the top edge of the top layer of carbon foam, and the bottom edge of the bottom layer. Using these, we removes the carbon foam from the mask according to the carbon foam thickness parameter. The output now looks something like this.
+We do so by identifying the top edge of the top layer of carbon foam, and the bottom edge of the bottom layer. Using these, we remove the carbon foam from the mask according to the carbon foam thickness parameter. The output now looks something like this:
 
 ![removed fiber](https://user-images.githubusercontent.com/62406420/176303061-de74136c-64eb-43ee-9ea6-f30708cc88bb.png)
 
@@ -33,7 +33,15 @@ We do so by identifying the top edge of the top layer of carbon foam, and the bo
 * `CF bottom bound`: a pixel position that just above the highest part of the bottom edge. The program will search for the bottom edge between this index and the bottom of the image.
 * `CF thickness`: the number of pixels that will be removed, both below the identified top edge and above the identified bottom edge.
 
-This task is handled by remove_fiber in fiber_processing.py. 
+The following image gives a representation of the program identifying the fiber layers. The top horizontal blue line is represents `CF top bound`, and the bottom represents `CF bottom bound`. The thin green curves represent the identified top and bottom contours of the carbon fiber. 
+
+
+
+Note that there are holes in the top and bottom lime contours where the program has not identified the carbon fiber as epoxy (i.e., where it is not red). This is because the program only searches for epoxy above the top line and below the bottom line. Without this, the program could incorrectly identify epoxy as part of the external carbon fiber layer (or identify some of the bottom carbon fiber layer as part of the top, etc.).
+
+
+
+This task is handled by remove_fiber in fiber_processing.py.
 
 ## Tube interpolation
 
