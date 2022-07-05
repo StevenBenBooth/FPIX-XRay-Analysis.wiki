@@ -1,4 +1,4 @@
-Now that the pictures have been loaded and cropped, we begin processing them with the parameters we have selected. The bulk of the python code is there to perform this work.
+Now that the pictures have been loaded and cropped, we begin processing them with the parameters we have selected. This section will give an overview of this process and describe what parameters are used in each step. Each subsection will also describe which files handle each step; one can read into the referenced file for implementation details.
 
 # Overall process
 
@@ -12,18 +12,29 @@ For the first step, we use a morphological opening, then a Gaussian blur to remo
 
 ![Opened and blurred](https://user-images.githubusercontent.com/62406420/176279386-f15713d7-9ff5-4b00-bc49-7d101811f033.png)
 
-After this step, we perform a simple threshold based on the epoxy low and high bounds to get a preliminary mask for the epoxy. Once we have this rough mask, we identify the center and radius of the tube, and remove it from the mask. This yields our preliminary mask:
+After this step, we perform a simple threshold based on the given epoxy bounds to get a preliminary mask for the epoxy. Once we have this rough mask, we identify the center and radius of the tube, and remove it from the mask. This yields our preliminary mask:
 
 ![Preliminary mask](https://user-images.githubusercontent.com/62406420/176284684-3b4df68d-18a4-4330-8078-2f76404a2af0.png)
+
+#### Parameters
+* `Epoxy low bound`: the lowest grayscale value that will be identified as epoxy
+* `Highlight cutoff`: the highest grayscale value that will be identified as epoxy
 
 All of these actions are performed in find_epoxy.
 
 ## Removing fiber
 Because the carbon fiber and epoxy appear similar on the X-ray CT scan, we must remove the carbon fiber plates on the top and bottom of our mask.
-We do so according to the bounds and carbon foam thickness parameters set by the user. The method finds the top edge of the top layer of carbon foam, and the bottom edge of the bottom layer. Using these, it removes the carbon foam from the mask according to the carbon foam thickness parameter. The epoxy identified after this step is nearly the final product:
+We do so by identifying the top edge of the top layer of carbon foam, and the bottom edge of the bottom layer. Using these, we removes the carbon foam from the mask according to the carbon foam thickness parameter. The output now looks something like this.
 
 ![removed fiber](https://user-images.githubusercontent.com/62406420/176303061-de74136c-64eb-43ee-9ea6-f30708cc88bb.png)
+
+#### Parameters
+* `CF top bound`: a pixel position just below the lowest part of the top edge. Indexing follows image conventions, so 0 is the top of the image, and the index increases as one goes down the image. The program will search for the top edge between the top of the image and this index.
+* `CF bottom bound`: a pixel position that just above the highest part of the bottom edge. The program will search for the bottom edge between this index and the bottom of the image.
+* `CF thickness`: the number of pixels that will be removed, both below the identified top edge and above the identified bottom edge.
 
 This task is handled by remove_fiber in fiber_processing.py. 
 
 ## Tube interpolation
+
+Lastly, 
