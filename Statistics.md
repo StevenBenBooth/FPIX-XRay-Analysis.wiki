@@ -21,4 +21,4 @@ Currently, the program does not save statistics for distribution along the tube,
 
 ![Distribution plot](https://user-images.githubusercontent.com/62406420/177604139-53bddd5d-33a9-472b-b722-77871d004feb.png)
 
-This plot shows that the epoxy deposition rate decreased (or increased, depending on which direction the needle was moving) considerably during deposition.
+This plot shows that the epoxy deposition rate decreased (or increased, depending on which direction the needle was moving) considerably during the deposition of this sample.
