@@ -4,3 +4,5 @@ Welcome to the FPIX-XRay-Analysis wiki! This wiki seeks to serve a few purposes:
 3. Explain the overall approach to image processing
 
 You can navigate the different sections with the bar on the right.
+
+![Short gif](https://user-images.githubusercontent.com/62406420/177630890-ef66362e-9f97-4a34-8c8c-fa63343d3acf.gif)
