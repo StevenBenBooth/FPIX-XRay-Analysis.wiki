@@ -1,0 +1,1 @@
+TODO: explain each panel, and begin to explain the processing.
