@@ -9,4 +9,6 @@ You can navigate the different sections with the bar on the right.
 
 ## Installation
 
-To run the program, simply download and unzip the main folder of files. Then, run `pip install -r requirements.txt` in the command line to install the required packages. The executable is in the dist folder.
+You need to download [Chromium](https://download-chromium.appspot.com/) (links to external site) to run the GUI.
+
+After installing Chromium, simply download and unzip the main folder of files. Then, run `pip install -r requirements.txt` in the command line to install the required packages. The executable is in the dist folder.
