@@ -6,3 +6,7 @@ Welcome to the FPIX-XRay-Analysis wiki! This wiki seeks to serve a few purposes:
 You can navigate the different sections with the bar on the right.
 
 ![Short gif](https://user-images.githubusercontent.com/62406420/177630890-ef66362e-9f97-4a34-8c8c-fa63343d3acf.gif)
+
+## Installation
+
+To run the program, simply download and unzip the main folder of files. Then, run `pip install -r requirements.txt` in the command line to install the required packages. The executable is in the dist folder.
